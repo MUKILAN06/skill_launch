@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+dist/
+build/
+target/
+
+# IDEs and System
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Java/Spring
+.mvn/
+mvnw
+mvnw.cmd
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Environment variables
+.env
