@@ -46,9 +46,7 @@ public class UserServiceImpl implements UserService {
         user.setName(userDTO.getName());
         user.setEmail(userDTO.getEmail());
         user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
-        // Default role is STUDENT if not specified, or allow setting (careful with
-        // ADMIN)
-        // For simplicity, if role is null, default STUDENT
+
         if (userDTO.getRole() != null) {
             user.setRole(User.Role.valueOf(userDTO.getRole().toUpperCase()));
         } else {
@@ -67,8 +65,7 @@ public class UserServiceImpl implements UserService {
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(authRequest.getEmail(), authRequest.getPassword()));
 
-            UserDetails userDetails = (UserDetails) authentication.getPrincipal(); // This cast is safe as per our
-                                                                                   // config
+            UserDetails userDetails = (UserDetails) authentication.getPrincipal();
             String role = userDetails.getAuthorities().stream().findFirst().get().getAuthority();
             String token = jwtUtil.generateToken(userDetails, role);
 

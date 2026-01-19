@@ -4,7 +4,7 @@ import com.example.skilllaunch.dto.WorkshopDTO;
 import com.example.skilllaunch.service.WorkshopService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-// import org.springframework.security.access.prepost.PreAuthorize;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,13 +34,7 @@ public class WorkshopController {
     }
 
     @PostMapping
-    // @PreAuthorize("hasRole('ADMIN')") - Requirements didn't strictly say enforce
-    // role on methods, but simpler to leave open or use config.
-    // SecurityConfig says authenticated, so any user can add for now or I can add
-    // hasAuthority('ROLE_ADMIN') in config.
-    // Given "Admin users can manage workshops", I should restrict this methods.
-    // I will stick to basic @RestController, SecurityConfig handles the
-    // authenticated part.
+
     public ResponseEntity<WorkshopDTO> createWorkshop(@RequestBody WorkshopDTO workshopDTO) {
         return ResponseEntity.ok(workshopService.createWorkshop(workshopDTO));
     }

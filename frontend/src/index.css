@@ -18,7 +18,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Utilities */
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -52,7 +52,7 @@ body {
   padding: 10px;
   margin-bottom: 10px;
   border: 1px solid #ccc;
-  /* Slightly lighter for inputs */
+
   box-sizing: border-box;
 }
 

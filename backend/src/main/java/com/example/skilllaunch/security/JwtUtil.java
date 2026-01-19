@@ -17,7 +17,7 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
 
-    // Ideally this should be more secure, but using the one from properties
+
     @Value("${jwt.secret}")
     private String secret;
 
@@ -26,10 +26,7 @@ public class JwtUtil {
 
     private Key getSigningKey() {
         byte[] keyBytes = new java.math.BigInteger(secret, 16).toByteArray();
-        // Ensuring key length is sufficient if parsed from hex, or usage based on
-        // string
-        // The property provided in task is hex-like string.
-        // For simplicity using Keys.hmacShaKeyFor if bytes are raw.
+
         return Keys.hmacShaKeyFor(keyBytes);
     }
 

@@ -46,8 +46,7 @@ public class BookingServiceImpl implements BookingService {
         booking.setUser(user);
         booking.setWorkshop(workshop);
         booking.setBookingDate(LocalDateTime.now());
-        booking.setStatus(Booking.Status.CONFIRMED); // Assuming confirmed upon creation for now, or PENDING until
-                                                     // payment
+        booking.setStatus(Booking.Status.CONFIRMED);
 
         Booking saved = bookingRepository.save(booking);
 
@@ -67,7 +66,7 @@ public class BookingServiceImpl implements BookingService {
             dto.setBookingDate(booking.getBookingDate());
             dto.setStatus(booking.getStatus().name());
             dto.setWorkshopId(booking.getWorkshop().getId());
-            // Map basic workshop details
+
             WorkshopDTO workshopDTO = new WorkshopDTO();
             workshopDTO.setId(booking.getWorkshop().getId());
             workshopDTO.setTitle(booking.getWorkshop().getTitle());

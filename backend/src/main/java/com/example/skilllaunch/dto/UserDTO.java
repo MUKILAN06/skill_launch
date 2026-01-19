@@ -9,5 +9,5 @@ public class UserDTO {
     private String email;
     private String password;
     private String role;
-    private String token; // For auth response
+    private String token;
 }

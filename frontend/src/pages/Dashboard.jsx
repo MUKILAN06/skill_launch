@@ -3,7 +3,7 @@ import bookingService from '../services/bookingService';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { logout } from '../redux/authSlice';
-// I will write a simple helper since I didn't install jwt-decode.
+
 
 const parseJwt = (token) => {
     try {
@@ -15,13 +15,12 @@ const parseJwt = (token) => {
 
 const Dashboard = () => {
     const [bookings, setBookings] = useState([]);
-    const { token, user, email } = useSelector((state) => state.auth); // access redux state
+    const { token, user, email } = useSelector((state) => state.auth);
     const userId = localStorage.getItem('userId');
-    const storedName = localStorage.getItem('name'); // Assuming we might store name too, or use Redux
+    const storedName = localStorage.getItem('name');
     const storedEmail = localStorage.getItem('email');
 
-    // We can rely on Redux if persisted or rehydrated, but straightforward is to read what we have
-    // Actually, `user` from authSlice is the name.
+
 
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -48,7 +47,7 @@ const Dashboard = () => {
 
             <div className="card" style={{ marginBottom: '30px' }}>
                 <h3>Profile</h3>
-                {/* Fallback to localStorage if Redux is empty on refresh (not using persist lib) */}
+
                 <p><strong>Name:</strong> {user || 'User'}</p>
                 <p><strong>Email:</strong> {email || storedEmail || 'Not available'}</p>
             </div>

@@ -43,15 +43,12 @@ public class PaymentServiceImpl implements PaymentService {
         Booking booking = bookingRepository.findById(paymentDTO.getBookingId())
                 .orElseThrow(() -> new ResourceNotFoundException("Booking not found"));
 
-        // Here we would typically create a PaymentIntent or confirm it.
-        // For requirement "Payment success -> Create Payment entity", we assume
-        // frontend sends the tx ID or we mock it here.
-        // Simplest flow: we record the successful payment.
+
 
         Payment payment = new Payment();
         payment.setBooking(booking);
         payment.setAmount(paymentDTO.getAmount());
-        payment.setStripeTransactionId(paymentDTO.getStripeTransactionId()); // Passed from frontend
+        payment.setStripeTransactionId(paymentDTO.getStripeTransactionId());
         payment.setPaymentStatus("SUCCESS");
 
         paymentRepository.save(payment);

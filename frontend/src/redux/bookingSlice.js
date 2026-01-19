@@ -4,7 +4,7 @@ const bookingSlice = createSlice({
     name: 'booking',
     initialState: {
         bookings: [],
-        status: 'idle', // idle, loading, succeeded, failed
+        status: 'idle',
         error: null,
     },
     reducers: {

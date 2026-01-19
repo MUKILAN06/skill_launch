@@ -3,17 +3,14 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Workshops from './pages/Workshops';
-// import Dashboard from './pages/Dashboard'; // Lazy loaded now
 import Checkout from './pages/Checkout';
 
-// Lazy Load Admin Modules
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const ManageWorkshops = lazy(() => import('./pages/admin/ManageWorkshops'));
 
 const ProtectedRoute = ({ children, roleRequired }) => {
   const token = localStorage.getItem('token');
-  // In a real app, decode token to check role also
   if (!token) return <Navigate to="/" />;
   return children;
 };
@@ -27,7 +24,7 @@ function App() {
           <nav>
             <a href="/workshops" style={{ marginRight: '20px', color: 'black', textDecoration: 'none' }}>Workshops</a>
             <a href="/dashboard" style={{ marginRight: '20px', color: 'black', textDecoration: 'none' }}>Dashboard</a>
-            {/* Logic: If token exists, don't show Login. Logout is in Dashboard. */
+            {
               !localStorage.getItem('token') && <a href="/" style={{ color: 'black', textDecoration: 'none' }}>Login</a>
             }
           </nav>
@@ -52,7 +49,7 @@ function App() {
             </ProtectedRoute>
           } />
 
-          {/* Admin Routes */}
+
           <Route path="/admin" element={
             <ProtectedRoute roleRequired="ADMIN">
               <Suspense fallback={<div>Loading Admin...</div>}>

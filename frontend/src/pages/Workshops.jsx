@@ -17,14 +17,14 @@ const Workshops = () => {
         if (loading) return;
         setLoading(true);
         try {
-            const response = await workshopService.getWorkshopsPaginated(pageNumber, 5); // Fetch 5 at a time
-            const newWorkshops = response.data.content; // Spring Data 'Page' object has 'content'
+            const response = await workshopService.getWorkshopsPaginated(pageNumber, 5);
+            const newWorkshops = response.data.content;
 
             if (newWorkshops.length === 0) {
                 setHasMore(false);
             } else {
                 setWorkshops(prev => [...prev, ...newWorkshops]);
-                // Check if last page
+
                 if (response.data.last) {
                     setHasMore(false);
                 }
@@ -57,7 +57,7 @@ const Workshops = () => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
         // eslint-disable-next-line
-    }, [hasMore, loading]); // Re-bind when state changes to capture latest values
+    }, [hasMore, loading]);
 
     const handleBook = (workshop) => {
         dispatch(addToCart(workshop));

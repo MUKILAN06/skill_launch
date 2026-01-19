@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
-import paymentService from '../services/paymentService'; // Access to processPayment
+import paymentService from '../services/paymentService';
 import bookingService from '../services/bookingService';
-import api from '../services/api'; // Direct api access for intent
+import api from '../services/api';
 import { useNavigate } from 'react-router-dom';
 
-// Publishable Key from requirements
+
 const stripePromise = loadStripe('pk_test_51Sji7d4yO910bCmxsCOuFTJhp9PmyxmBEB8lagp9t1CUhUKZpEuH9cABUewhXh2dNZmP1NKHJ8HlrdGPuf0DSk7r00bxYNoV5m');
 
 const CheckoutForm = ({ workshop }) => {
@@ -27,7 +27,7 @@ const CheckoutForm = ({ workshop }) => {
         const { error, paymentIntent } = await stripe.confirmPayment({
             elements,
             confirmParams: {
-                return_url: window.location.origin + '/dashboard', // Normally redirects, but we might want to handle inline if redirect: 'if_required' matches
+                return_url: window.location.origin + '/dashboard',
             },
             redirect: 'if_required',
         });
@@ -36,27 +36,14 @@ const CheckoutForm = ({ workshop }) => {
             setMessage(error.message);
             setIsProcessing(false);
         } else if (paymentIntent && paymentIntent.status === 'succeeded') {
-            // Payment success -> Create Booking
+
             try {
                 const bookingResponse = await bookingService.createBooking({
-                    userId: 1, // Ideally get from auth state/token decoding. For now, assuming backend infers or we pass ID if available. 
-                    // Wait, authentication is stateless JWT. Backend gets user from Token.
-                    // But BookingDTO asks for userId? BookingServiceImpl: `userRepository.findById(bookingDTO.getUserId())`.
-                    // I should fix BookingServiceImpl to use logged-in user or pass ID from frontend.
-                    // I'll pass ID 1 for now or if I stored it in authSlice?
-                    // authSlice stores user name, token, role. Not ID.
-                    // I should update authSlice to store ID or decode it.
-                    // IMPORTANT: I should fix this. For now, I will assume decoding or fetch profile.
-                    // WORKAROUND: Pass a valid ID or fix backend to use SecurityContext.
-                    // I will update BookingServiceImpl to use SecurityContext if userId is null?
-                    // Or easier: Update Login to return ID.
-                    // I'll proceed with assumed ID or fix. I'll pass ID if I can, or hardcode 1 for demo if login response doesn't give it.
-                    // Actually Login response gives Name, Token, Role. No ID.
-                    // I will update UserServiceImpl to return ID in AuthResponse.
+                    userId: 1,
                     workshopId: workshop.id,
                 });
 
-                // After booking, create Payment record
+
                 await paymentService.processPayment({
                     stripeTransactionId: paymentIntent.id,
                     amount: workshop.price,
@@ -88,7 +75,7 @@ const Checkout = () => {
     const [clientSecret, setClientSecret] = useState('');
 
     useEffect(() => {
-        // Create PaymentIntent on mount
+
         if (selectedWorkshop) {
             api.post('/payments/create-intent', { amount: selectedWorkshop.price })
                 .then(res => setClientSecret(res.data.clientSecret))

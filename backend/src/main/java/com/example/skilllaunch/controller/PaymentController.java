@@ -23,7 +23,7 @@ public class PaymentController {
 
     @PostMapping("/create-intent")
     public ResponseEntity<?> createPaymentIntent(@RequestBody com.example.skilllaunch.dto.PaymentDTO request) {
-        // Simple implementation to return client secret
+
         try {
             com.stripe.model.PaymentIntent intent = com.stripe.model.PaymentIntent.create(
                     com.stripe.param.PaymentIntentCreateParams.builder()

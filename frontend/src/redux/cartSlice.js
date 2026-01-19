@@ -7,7 +7,7 @@ const cartSlice = createSlice({
     },
     reducers: {
         addToCart: (state, action) => {
-            state.selectedWorkshop = action.payload; // Single item as per requirements implied "Book a workshop"
+            state.selectedWorkshop = action.payload;
         },
         clearCart: (state) => {
             state.selectedWorkshop = null;

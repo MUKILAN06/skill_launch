@@ -16,11 +16,11 @@ const authSlice = createSlice({
             state.token = action.payload.token;
             state.role = action.payload.role;
             state.id = action.payload.userId;
-            state.email = action.payload.email; // Store email
+            state.email = action.payload.email;
             state.isAuthenticated = true;
             localStorage.setItem('token', action.payload.token);
             localStorage.setItem('userId', action.payload.userId);
-            localStorage.setItem('email', action.payload.email); // Persist email
+            localStorage.setItem('email', action.payload.email);
         },
         logout: (state) => {
             state.user = null;
