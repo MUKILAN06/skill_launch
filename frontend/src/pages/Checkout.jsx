@@ -39,7 +39,7 @@ const CheckoutForm = ({ workshop }) => {
 
             try {
                 const bookingResponse = await bookingService.createBooking({
-                    userId: 1,
+                    userId: localStorage.getItem('userId'),
                     workshopId: workshop.id,
                 });
 
@@ -73,13 +73,17 @@ const CheckoutForm = ({ workshop }) => {
 const Checkout = () => {
     const { selectedWorkshop } = useSelector((state) => state.cart);
     const [clientSecret, setClientSecret] = useState('');
+    const [error, setError] = useState(null);
 
     useEffect(() => {
 
         if (selectedWorkshop) {
             api.post('/payments/create-intent', { amount: selectedWorkshop.price })
                 .then(res => setClientSecret(res.data.clientSecret))
-                .catch(err => console.error(err));
+                .catch(err => {
+                    console.error(err);
+                    setError('Failed to load checkout details. Please check if the backend is running and configured.');
+                });
         }
     }, [selectedWorkshop]);
 
@@ -88,6 +92,8 @@ const Checkout = () => {
     return (
         <div>
             <h2>Checkout: {selectedWorkshop.title}</h2>
+            {error && <div style={{ color: 'red' }}>{error}</div>}
+            {!clientSecret && !error && <div>Loading payment details...</div>}
             {clientSecret && (
                 <Elements stripe={stripePromise} options={{ clientSecret }}>
                     <CheckoutForm workshop={selectedWorkshop} />

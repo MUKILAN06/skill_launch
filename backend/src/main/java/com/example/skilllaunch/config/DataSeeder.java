@@ -11,13 +11,29 @@ import java.time.LocalDateTime;
 public class DataSeeder implements CommandLineRunner {
 
         private final WorkshopRepository workshopRepository;
+        private final com.example.skilllaunch.repository.UserRepository userRepository;
+        private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
-        public DataSeeder(WorkshopRepository workshopRepository) {
+        public DataSeeder(WorkshopRepository workshopRepository,
+                        com.example.skilllaunch.repository.UserRepository userRepository,
+                        org.springframework.security.crypto.password.PasswordEncoder passwordEncoder) {
                 this.workshopRepository = workshopRepository;
+                this.userRepository = userRepository;
+                this.passwordEncoder = passwordEncoder;
         }
 
         @Override
         public void run(String... args) throws Exception {
+                if (!userRepository.existsByEmail("admin@skilllaunch.com")) {
+                        com.example.skilllaunch.entity.User admin = new com.example.skilllaunch.entity.User();
+                        admin.setName("Admin User");
+                        admin.setEmail("admin@skilllaunch.com");
+                        admin.setPassword(passwordEncoder.encode("admin123"));
+                        admin.setRole(com.example.skilllaunch.entity.User.Role.ADMIN);
+                        userRepository.save(admin);
+                        System.out.println("Seeded admin user: admin@skilllaunch.com");
+                }
+
                 if (workshopRepository.count() < 10) {
                         createWorkshop("Mastering React 2026",
                                         "Learn the latest features of React including Server Components.",

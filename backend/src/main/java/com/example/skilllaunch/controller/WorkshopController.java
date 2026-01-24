@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/workshops")
+@io.swagger.v3.oas.annotations.tags.Tag(name = "Workshops", description = "Browse and Manage Workshops")
 public class WorkshopController {
 
     @Autowired
@@ -34,12 +35,13 @@ public class WorkshopController {
     }
 
     @PostMapping
-
+    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<WorkshopDTO> createWorkshop(@RequestBody WorkshopDTO workshopDTO) {
         return ResponseEntity.ok(workshopService.createWorkshop(workshopDTO));
     }
 
     @DeleteMapping("/{id}")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Void> deleteWorkshop(@PathVariable Long id) {
         workshopService.deleteWorkshop(id);
         return ResponseEntity.noContent().build();

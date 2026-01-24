@@ -8,6 +8,7 @@ public class SkilllaunchApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(SkilllaunchApplication.class, args);
+
     }
 
 }

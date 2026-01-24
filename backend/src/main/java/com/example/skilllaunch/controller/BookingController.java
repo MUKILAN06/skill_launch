@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/bookings")
+@io.swagger.v3.oas.annotations.tags.Tag(name = "Bookings", description = "Workshop Enrollment Operations")
 public class BookingController {
 
     @Autowired

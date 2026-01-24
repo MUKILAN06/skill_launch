@@ -61,21 +61,17 @@ public class UserServiceImpl implements UserService {
     @Override
     public AuthDtos.AuthResponse login(AuthDtos.AuthRequest authRequest) {
         logger.info("Login attempt for email: {}", authRequest.getEmail());
-        try {
-            Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(authRequest.getEmail(), authRequest.getPassword()));
 
-            UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-            String role = userDetails.getAuthorities().stream().findFirst().get().getAuthority();
-            String token = jwtUtil.generateToken(userDetails, role);
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(authRequest.getEmail(), authRequest.getPassword()));
 
-            User user = userRepository.findByEmail(authRequest.getEmail()).orElseThrow();
+        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+        String role = userDetails.getAuthorities().stream().findFirst().get().getAuthority();
+        String token = jwtUtil.generateToken(userDetails, role);
 
-            logger.info("Login successful for user: {}", authRequest.getEmail());
-            return new AuthDtos.AuthResponse(token, role, user.getName(), user.getEmail(), user.getId());
-        } catch (Exception e) {
-            logger.error("Login failed for user: {}", authRequest.getEmail());
-            throw new RuntimeException("Invalid username or password");
-        }
+        User user = userRepository.findByEmail(authRequest.getEmail()).orElseThrow();
+
+        logger.info("Login successful for user: {}", authRequest.getEmail());
+        return new AuthDtos.AuthResponse(token, role, user.getName(), user.getEmail(), user.getId());
     }
 }

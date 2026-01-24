@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
     user: null,
     token: localStorage.getItem('token') || null,
-    role: null,
+    role: localStorage.getItem('role') || null,
     isAuthenticated: !!localStorage.getItem('token'),
 };
 
@@ -19,6 +19,7 @@ const authSlice = createSlice({
             state.email = action.payload.email;
             state.isAuthenticated = true;
             localStorage.setItem('token', action.payload.token);
+            localStorage.setItem('role', action.payload.role);
             localStorage.setItem('userId', action.payload.userId);
             localStorage.setItem('email', action.payload.email);
         },
@@ -30,6 +31,7 @@ const authSlice = createSlice({
             state.email = null;
             state.isAuthenticated = false;
             localStorage.removeItem('token');
+            localStorage.removeItem('role');
             localStorage.removeItem('userId');
             localStorage.removeItem('email');
         },

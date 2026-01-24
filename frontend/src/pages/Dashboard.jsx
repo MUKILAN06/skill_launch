@@ -5,31 +5,27 @@ import { useNavigate } from 'react-router-dom';
 import { logout } from '../redux/authSlice';
 
 
-const parseJwt = (token) => {
-    try {
-        return JSON.parse(atob(token.split('.')[1]));
-    } catch (e) {
-        return {};
-    }
-};
-
 const Dashboard = () => {
     const [bookings, setBookings] = useState([]);
-    const { token, user, email } = useSelector((state) => state.auth);
+    const { user, email } = useSelector((state) => state.auth);
     const userId = localStorage.getItem('userId');
-    const storedName = localStorage.getItem('name');
     const storedEmail = localStorage.getItem('email');
-
 
 
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
     useEffect(() => {
+        console.log("Dashboard: userId from localStorage:", userId);
         if (userId) {
             bookingService.getUserBookings(userId)
-                .then(res => setBookings(res.data))
+                .then(res => {
+                    console.log("Dashboard: Bookings fetched:", res.data);
+                    setBookings(res.data);
+                })
                 .catch(err => console.error("Failed to fetch bookings", err));
+        } else {
+            console.warn("Dashboard: No userId found in localStorage");
         }
     }, [userId]);
 
